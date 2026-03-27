@@ -67,7 +67,8 @@ st.markdown("""
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv("fest_dataset.csv")
+    data_path = Path(__file__).resolve().parent / "fest_dataset.csv"
+    df = pd.read_csv(data_path)
     df.columns = df.columns.str.strip()
     return df
 
